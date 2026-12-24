@@ -1,7 +1,7 @@
 name: tarama
 on:
   schedule:
-    - cron: "30 15 * * 1-5"   # hafta içi 18:30 (Türkiye)
+    - cron: "30 15 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - run: pip install yfinance pandas
+          python-version: "3.11"
+      - run: pip install borsapy pandas numpy
       - run: python tara.py
       - uses: actions/upload-pages-artifact@v3
         with:
