@@ -1,11 +1,11 @@
 import os, math, datetime as dt
-import pandas as pd, yfinance as yf
+import pandas as pd, borsapy as bp
 
 SERMAYE = 100000
 RISK = 0.005   # %0,5
 
 def veri(h):
-    g = yf.Ticker(h + ".IS").history(period="1y", auto_adjust=False).dropna(subset=["High", "Low", "Close"])
+    g = bp.Ticker(h).history(period="1y", interval="1d").dropna(subset=["High", "Low", "Close"])
     c = g.Close.shift()
     tr = pd.concat([g.High - g.Low, (g.High - c).abs(), (g.Low - c).abs()], axis=1).max(axis=1)
     g["N"] = tr.ewm(alpha=1/20, adjust=False).mean().shift()   # dünkü ATR
